@@ -1,0 +1,44 @@
+
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - checkout: self
+
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+    displayName: 'Install Node.js'
+
+  - script: |
+      npm install -g newman newman-reporter-allure
+    displayName: 'Install Newman and Allure Reporter'
+
+  - script: |
+      mkdir -p reports
+
+      newman run "Workshop.postman_collection.json" \
+        -e "workshop_env_variables.postman_environment.json.json" \
+        -r cli,junit,allure \
+        --reporter-junit-export reports/results.xml \
+        --reporter-allure-export allure-results
+    displayName: 'Run Postman Collection'
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: 'reports/results.xml'
+      testRunTitle: 'Postman API Tests'
+      failTaskOnFailedTests: true
+    displayName: 'Publish Test Results'
+
+  - task: PublishAllureReport@1
+    condition: succeededOrFailed()
+    inputs:
+      allureVersion: '2.25.0'
+      testResultsDir: 'allure-results'
+    displayName: 'Publish Allure Report'
