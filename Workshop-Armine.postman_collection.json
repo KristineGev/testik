@@ -1,0 +1,624 @@
+{
+  "info": {
+    "_postman_id": "3071ffbd-ef03-4cc0-9f3d-53f40b49b7e2",
+    "name": "Workshop-Armine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1867339"
+  },
+  "item": [
+    {
+      "name": "Login as admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "pm.environment.set(\"adminToken\", data.token);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "pm.test(\"Token is not empty\", function () {",
+              "    pm.expect(data.token).to.not.be.empty;",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testai\",\n  \"password\": \"11223344\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base-url}}/login/api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "login",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add advanced course",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var advansedCourse = JSON.parse(pm.request.body.raw);",
+              "var advansedCoursePrice = advansedCourse.price;",
+              "pm.environment.set(\"advansedCoursePrice\", advansedCoursePrice);",
+              "var id = pm.response.json().id;",
+              "pm.environment.set(\"advansedCourseId\", id);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Advansed course type is correct\", function () {",
+              "    pm.expect(pm.response.json().coursetype).to.eql(\"2\");",
+              "})",
+              "pm.test(\"id exists in returned body\", function () {",
+              "    pm.expect(id).to.not.eql(null);",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Advansed course by Armine-Julie\",\n  \"body\": \"This is Advansed course created by Armine and Julie.\",\n  \"coursetype\": \"2\",\n  \"author\": \"Armine-Julie\",\n  \"price\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base-url}}/add_course/api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "add_course",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add fundamental course.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var fundamentalCourse = JSON.parse(pm.request.body.raw);",
+              "var fundamentalCoursePrice = fundamentalCourse.price;",
+              "pm.environment.set(\"fundamentalCoursePrice\", fundamentalCoursePrice);",
+              "var id = pm.response.json().id;",
+              "pm.environment.set(\"fundamentalCourseId\", id);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Fundamental course type is correct\", function () {",
+              "    pm.expect(pm.response.json().coursetype).to.eql(\"1\");",
+              "})",
+              "pm.test(\"id exists in returned body\", function () {",
+              "    pm.expect(id).to.not.eql(null);",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Fundamental course by Armine-Julie\",\n  \"body\": \"This is Fundamental course created by Armine and Julie.\",\n  \"coursetype\": \"1\",\n  \"author\": \"Armine-Julie\",\n  \"price\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base-url}}/add_course/api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "add_course",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Advanced course",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var responseBody = pm.response.json();",
+              "var price=responseBody.course_price;",
+              "var coursePrice = Number(pm.environment.get(\"advansedCoursePrice\"));",
+              "pm.test(\"Check if the course price is correct\", function () {",
+              "    pm.expect(price).to.equal(coursePrice);",
+              "})",
+              "pm.test(\"Check status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/course_price/api/{{advansedCourseId}}",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "course_price",
+            "api",
+            "{{advansedCourseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Fundamental course",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var responseBody = pm.response.json();",
+              "var price=responseBody.course_price;",
+              "var coursePrice = Number(pm.environment.get(\"fundamentalCoursePrice\"));",
+              "pm.test(\"Check if the course price is correct\", function () {",
+              "    pm.expect(price).to.equal(coursePrice);",
+              "})",
+              "pm.test(\"Check status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/course_price/api/{{fundamentalCourseId}}",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "course_price",
+            "api",
+            "{{fundamentalCourseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register non admin user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var createdUser = JSON.parse(pm.request.body.raw);",
+              "pm.environment.set(\"username\",createdUser.username);",
+              "pm.environment.set(\"password\",createdUser.password);",
+              "pm.environment.set(\"userId\",pm.response.json().user_id);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has message\", function () {",
+              "    pm.response.to.have.jsonBody(\"message\", \"User is created\");",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Armine non admin\",\n  \"email\": \"{{$randomEmail}}\",\n  \"username\": \"{{$randomUserName}}\",\n  \"password\": \"123456\",\n  \"role_id\": 2,\n  \"account\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base-url}}/register/api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "register",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login with non admin user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "pm.environment.set(\"token\", data.token);",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response has token\", function (){",
+              "    pm.expect(data.token).to.not.be.null;",
+              "});",
+              "pm.test(\"Response has role\", function () {",
+              "    pm.expect(data.role).to.equal(2);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base-url}}/login/api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "login",
+            "api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add user's account balance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Payment is successful\", function () {",
+              "    pm.expect(pm.response.json().message).to.eql(\"Payment is done\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 1100,\n  \"payment\": \"1\",\n  \"card_num\": \"\",\n  \"exp_date\": \"\",\n  \"card_cvv\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base-url}}/add_account_balance/payment_api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "add_account_balance",
+            "payment_api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user balance",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"balance exists in response\", function(){",
+              "    pm.response.to.have.jsonBody('balance');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/balance/balance_api",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "balance",
+            "balance_api"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buy advanced course",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response succeeded\", function(){",
+              "    pm.expect(pm.response.text()).to.eql(\"Successfully Done\");",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/buy_course/api/{{advansedCourseId}}/{{username}}",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "buy_course",
+            "api",
+            "{{advansedCourseId}}",
+            "{{username}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buy fundamental course",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response succeeded\", function(){",
+              "    pm.expect(pm.response.text()).to.eql(\"Successfully Done\");",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/buy_course/api/{{fundamentalCourseId}}/{{username}}",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "buy_course",
+            "api",
+            "{{fundamentalCourseId}}",
+            "{{username}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user course list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "var advansedCId = Number(pm.environment.get(\"advansedCourseId\"));",
+              "var fundamentalCID = Number(pm.environment.get(\"fundamentalCourseId\"));",
+              "pm.test(\"Response has Advansed course id\", function(){",
+              "    pm.expect(pm.response.json()[0].id).to.eql(advansedCId);",
+              "});",
+              "pm.test(\"Response has Fundamental course id\", function(){",
+              "    pm.expect(pm.response.json()[1].id).to.eql(fundamentalCID);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base-url}}/usercourses/api/{{userId}}",
+          "host": [
+            "{{base-url}}"
+          ],
+          "path": [
+            "usercourses",
+            "api",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
